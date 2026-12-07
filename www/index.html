@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a2b">
+<title>Helin Elveren – Hayran Uygulaması</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef7f6;--card:#fff;--ink:#0b2233;--mut:#58727f;--line:#d3e6e3;--aq:#17c3b2;--co:#ff5c7a;--vi:#7b5cff;--glass:rgba(255,255,255,.78);--g:linear-gradient(135deg,#17c3b2,#7b5cff 60%,#ff5c7a);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061520;--card:#0e2636;--ink:#e9f5f3;--mut:#93b3be;--line:#1c3a4b;--glass:rgba(14,38,54,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061520;--card:#0e2636;--ink:#e9f5f3;--mut:#93b3be;--line:#1c3a4b;--glass:rgba(14,38,54,.8);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;max-width:560px;margin:0 auto;overflow:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+header h2{font-size:20px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;padding:0;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px;scroll-behavior:smooth}
+.view{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 22px 22px;color:#fff;background:#0b2a40;margin-bottom:14px;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(46px);z-index:-1;animation:fl 9s ease-in-out infinite alternate}
+.hero:before{background:#17c3b2;opacity:.65;top:-90px;right:-70px}
+.hero:after{background:#7b5cff;opacity:.7;bottom:-120px;left:-60px;animation-delay:-4s}
+@keyframes fl{to{transform:translate(-40px,30px) scale(1.2)}}
+.hero h1{font-size:46px;font-weight:800;letter-spacing:-1.5px}
+.hero p{margin:6px 0 18px;opacity:.9}
+.cd{display:flex;gap:8px}
+.cd div{flex:1;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:16px;padding:10px 4px;text-align:center}
+.cd b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}.cd span{font-size:12px;opacity:.85}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:0;color:var(--mut)}
+.btn{font:700 16px "DM Sans",sans-serif;border:0;border-radius:16px;padding:13px 18px;min-height:46px;background:var(--g);color:#fff;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.55}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.hs{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scroll-snap-type:x mandatory}
+.pos{flex:none;width:150px;height:200px;border-radius:22px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;position:relative;overflow:hidden}
+.pos b{font:800 22px "Bricolage Grotesque",sans-serif;line-height:1}.pos span{font-size:13px;opacity:.9;margin-top:4px}
+.pos i{position:absolute;top:12px;right:14px;font-size:34px;font-style:normal}
+.bd{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bd span{padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px dashed var(--line);color:var(--mut)}
+.bd span.on{border:0;background:var(--g);color:#fff}
+.news{display:block;text-decoration:none;color:inherit}
+.news small{color:var(--aq);font-weight:700}.news h3{margin:4px 0}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gi{aspect-ratio:3/4;border-radius:22px;border:0;color:#fff;position:relative;overflow:hidden;cursor:pointer;font:800 20px "Bricolage Grotesque",sans-serif;display:flex;align-items:flex-end;padding:14px;text-align:left;transition:transform .2s}
+.gi:active{transform:scale(.97)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:700 15px "DM Sans",sans-serif;padding:10px;border-radius:12px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--g);color:#fff}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:13px;text-align:left;font:500 16px "DM Sans",sans-serif;min-height:46px;cursor:pointer}
+.opts .ok{background:#16a874;border-color:#16a874;color:#fff;animation:pop .35s}.opts .no{background:#d1435b;border-color:#d1435b;color:#fff;animation:shk .35s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;perspective:600px}
+.c{aspect-ratio:1;border-radius:14px;border:0;padding:0;font-size:28px;background:var(--g);color:transparent;transition:transform .4s;transform-style:preserve-3d;cursor:pointer}
+.c.up,.c.done{transform:rotateY(180deg);background:var(--card);color:inherit;border:1.5px solid var(--aq)}
+.c.up span,.c.done span{display:inline-block;transform:rotateY(180deg)}.c.done{background:var(--aq)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.msg{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}.msg:last-child{border:0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.msg small{color:var(--mut)}
+nav{display:flex;position:relative;margin:0 12px 10px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 30px rgba(7,26,43,.18)}
+nav:before{content:"";position:absolute;left:0;top:0;bottom:0;width:20%;border-radius:24px;background:var(--g);opacity:.16;transform:translateX(calc(var(--i,0)*100%));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tab{flex:1;position:relative;background:none;border:0;color:var(--mut);padding:9px 2px 8px;font:500 11px "DM Sans",sans-serif;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px;cursor:pointer}
+.tab span{font-size:22px;line-height:1;transition:transform .3s}.tab[aria-selected="true"]{color:var(--ink);font-weight:700}.tab[aria-selected="true"] span{transform:translateY(-2px) scale(1.15)}
+:focus-visible{outline:3px solid var(--aq);outline-offset:2px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+#splash{position:fixed;inset:0;z-index:50;background:#071a2b;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .6s,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+#splash h1{font-size:40px;font-weight:800;letter-spacing:-1px;animation:in .8s .2s both}
+#splash svg{width:120px;display:block;margin:0 auto 14px}
+#splash path{stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1.4s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.fx{position:fixed;pointer-events:none;z-index:60;font-size:26px;animation:up 1.1s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-150px) scale(1.5);opacity:0}}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-90px);background:#0b2233;color:#fff;padding:12px 18px;border-radius:99px;z-index:70;font-weight:700;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+#toast.on{transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(3,12,20,.6);display:flex;align-items:flex-end;justify-content:center;animation:fd .25s}
+.sheet>div{width:100%;max-width:560px;max-height:85%;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:in .35s}
+@keyframes fd{from{opacity:0}}
+.lb{align-items:center}.lb .big{width:min(86vw,380px);aspect-ratio:3/4;margin:auto;border-radius:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;font:800 30px "Bricolage Grotesque",sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div><svg viewBox="0 0 120 60" fill="none" stroke="#17c3b2" stroke-width="5" stroke-linecap="round"><path d="M6 30 Q21 8 36 30 T66 30 T96 30 T114 30"/></svg><h1>Helin Elveren</h1><p style="opacity:.7">Hayran Uygulaması</p></div></div>
+<div id="toast" role="status"></div>
+<header><h2>Helin Elveren</h2><div class="row" style="flex:none"><span class="chip" id="pts">⭐ 0</span><button class="ib" id="set" aria-label="Ayarlar">⚙️</button></div></header>
+<main id="main"></main>
+<nav role="tablist" aria-label="Bölümler"></nav>
+<script>
+var $=function(s){return document.querySelector(s)},main=$("#main");
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function K(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var S=Object.assign({p:0,st:0,last:"",best:0,bm:0,fav:[],bg:[],wall:[],likes:0},K("s")||{});
+function save(){K("s",S);$("#pts").textContent="⭐ "+S.p+" · Sv."+(Math.floor(S.p/100)+1)}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2200)}
+function fx(em,x,y,n){for(var i=0;i<(n||1);i++){var e=h("span","fx",em);e.style.left=(x-12+Math.random()*30)+"px";e.style.top=y+"px";e.style.setProperty("--x",(Math.random()*120-60)+"px");document.body.appendChild(e);setTimeout(function(a){a.remove()},1200,e)}}
+function add(n,t){S.p+=n;save();toast("+"+n+" puan"+(t?" · "+t:""))}
+function badge(id,t){if(S.bg.indexOf(id)<0){S.bg.push(id);save();toast("Yeni rozet: "+t+" 🏅")}}
+var BG={ilk:"İlk adım",seri:"7 gün serisi",quiz:"Quiz ustası",hafiza:"Hafıza şampiyonu",hayran:"Duvar yazarı",fav:"Koleksiyoncu"};
+var PAL=[["#17c3b2","#0b5d7a"],["#7b5cff","#ff5c7a"],["#ff9a5c","#ff5c7a"],["#0b2a40","#17c3b2"],["#5cd1ff","#7b5cff"],["#ff5c7a","#7b1e4f"],["#2e8b6e","#0b2a40"],["#f7c948","#ff5c7a"]];
+function grad(i){return "linear-gradient(155deg,"+PAL[i%8][0]+","+PAL[i%8][1]+")"}
+var timer;
+/* AYARLAR: GitHub deposunu ve sosyal medya kullanıcı adlarını buraya yaz */
+var CONFIG={repo:"tasacakbudeniz-cpu/Helinelveren",dir:"photos",base:"photos/",photos:[],social:{instagram:"helinelveren",tiktok:"helinelvereen",youtube:"",x:""}};
+function openIn(e,u){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B){e.preventDefault();B.open({url:u})}}
+function social(v){
+  var c=h("div","card");c.appendChild(h("h3",null,"Sosyal medya"));var g=h("div","row");g.style.cssText="margin-top:10px;gap:8px";
+  [["instagram","📸","Instagram","https://instagram.com/"],["tiktok","🎵","TikTok","https://tiktok.com/@"],["youtube","▶️","YouTube","https://youtube.com/@"],["x","𝕏","X","https://x.com/"]].forEach(function(s,i){
+    if(!CONFIG.social[s[0]])return;var u=CONFIG.social[s[0]],a=h(u?"a":"button","btn");a.style.cssText="padding:10px 4px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:"+grad(i);
+    a.appendChild(h("span",null,s[1])).style.fontSize="22px";a.appendChild(document.createTextNode(s[2]));
+    if(u){a.href=s[3]+u;a.target="_blank";a.rel="noopener";a.onclick=function(e){openIn(e,a.href)}}else{a.style.opacity=.5;a.onclick=function(){toast(s[2]+" bağlantısı yakında eklenecek")}}
+    g.appendChild(a)});
+  c.appendChild(g);v.appendChild(c)}
+
+/* Ana sayfa */
+function home(v){
+  var hero=h("section","hero");hero.appendChild(h("h1",null,"Helin Elveren"));hero.appendChild(h("p",null,"Daha 17’nin Deniz’i · 20 Nisan doğumlu"));
+  var cd=h("div","cd");["gün","saat","dk","sn"].forEach(function(l){var d=h("div");d.appendChild(h("b",null,"0"));d.appendChild(h("span",null,l));cd.appendChild(d)});hero.appendChild(cd);v.appendChild(hero);
+  function tick(){var n=new Date(),t=new Date(n.getFullYear(),3,20);if(new Date(n.getFullYear(),n.getMonth(),n.getDate())>t)t=new Date(n.getFullYear()+1,3,20);var s=Math.max(0,Math.floor((t-n)/1000)),a=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];[].forEach.call(cd.querySelectorAll("b"),function(b,i){b.textContent=a[i]})}
+  tick();timer=setInterval(tick,1000);
+  var r=h("div","row");
+  var ci=h("button","btn","Günlük giriş +10");var today=new Date().toDateString();
+  if(S.last===today){ci.disabled=true;ci.textContent="Bugün giriş yaptın ✓"}
+  ci.onclick=function(e){var y=new Date();y.setDate(y.getDate()-1);S.st=S.last===y.toDateString()?S.st+1:1;S.last=today;add(10,S.st+". gün serisi");badge("ilk","İlk adım");if(S.st>=7)badge("seri","7 gün serisi");ci.disabled=true;ci.textContent="Bugün giriş yaptın ✓";fx("🔥",e.clientX,e.clientY,4);home2()};
+  var lk=h("button","btn gh","💗 "+S.likes);lk.setAttribute("aria-label","Helin’i beğen");
+  lk.onclick=function(e){S.likes++;lk.textContent="💗 "+S.likes;fx("💗",e.clientX,e.clientY,3);if(S.likes%10===0)add(5);else save()};
+  r.append(ci,lk);v.appendChild(r);v.appendChild(h("div")).style.height="12px";social(v);
+  var hs=h("div","hs");[["Daha 17","Kanal D · Deniz Soysal","🌊"],["Çarpıntı","Sezin rolü","💓"],["TikTok","Kariyerin başlangıcı","🎬"]].forEach(function(p,i){var c=h("div","pos");c.style.background=grad(i);c.appendChild(h("i",null,p[2]));c.appendChild(h("b",null,p[0]));c.appendChild(h("span",null,p[1]));hs.appendChild(c)});v.appendChild(hs);
+  var a=h("div","card");a.appendChild(h("h3",null,"Kısaca Helin"));a.appendChild(h("p",null,"2006 doğumlu genç oyuncu. TikTok’ta başladığı yolculuğu televizyona taşıdı. Boğa burcu, boyu 1,70 m olarak belirtiliyor."));v.appendChild(a);
+  var b=h("div","card");b.appendChild(h("h3",null,"Rozetlerin"));var bd=h("div","bd");for(var k in BG)bd.appendChild(h("span",S.bg.indexOf(k)>=0?"on":"",BG[k]));b.appendChild(bd);v.appendChild(b);
+  function home2(){var o=b.querySelector(".bd");o.innerHTML="";for(var k in BG)o.appendChild(h("span",S.bg.indexOf(k)>=0?"on":"",BG[k]))}
+}
+/* Haberler */
+function news(v){
+  v.appendChild(h("h3",null,"Haberler"));v.lastChild.style.margin="8px 0 12px";
+  [["Hürriyet","Deniz’e sarılmak isterdi","Helin, Daha 17’deki karakterinin herkesi kurtarırken kendini ihmal ettiğini anlatıyor.","https://www.hurriyet.com.tr/kelebek/televizyon/helin-elveren-deniz-vicdanini-hicbir-zaman-kaybetmiyor-43257775"],
+   ["Milliyet","Aşk üzerine söyleşi","Genç oyuncu duygusal hayatına dair sorulara yanıt veriyor.","https://www.milliyet.com.tr/magazin/helin-elveren-ask-bana-iyi-gelmiyor-7668587"],
+   ["Mynet","Teklifleri seçerek değerlendiriyor","Helin, kendini yıpratmamak için her projeye evet demediğini söylüyor.","https://www.mynet.com/magazin/helin-elveren-teklifleri-kabul-etmiyor-kendimi-yipratmak-istemiyorum-130100608209"]].forEach(function(n,i){
+    var a=h("a","card news");a.href=n[3];a.target="_blank";a.rel="noopener";a.onclick=function(e){openIn(e,a.href)};a.style.borderLeft="5px solid "+PAL[i][0];
+    a.appendChild(h("small",null,n[0]));a.appendChild(h("h3",null,n[1]));a.appendChild(h("p",null,n[2]));v.appendChild(a)});
+  v.appendChild(h("p","note","Haberler kaynak sitelerinde açılır. Özetler uygulama tarafından yazılmıştır."));
+}
+/* Galeri */
+var PH=null;
+function loadPhotos(){return PH?Promise.resolve(PH):(CONFIG.repo?fetch("https://api.github.com/repos/"+CONFIG.repo+"/contents/"+CONFIG.dir).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){return a.filter(function(f){return /\.(jpe?g|png|webp)$/i.test(f.name)}).map(function(f){return f.download_url})}):Promise.reject()).catch(function(){return CONFIG.photos.map(function(n){return CONFIG.base+n})}).then(function(a){return PH=a})}
+function gallery(v){
+  var box=h("div");v.appendChild(box);
+  loadPhotos().then(function(a){
+    if(!a.length){gallery0(box);return}
+    var t=h("h3",null,"Fotoğraflar");t.style.margin="8px 0 12px";box.appendChild(t);
+    var g=h("div","gal");a.forEach(function(u,i){var b=h("button","gi");b.setAttribute("aria-label","Fotoğraf "+(i+1));b.style.cssText="padding:0;background:"+grad(i);
+      var im=h("img");im.src=u;im.loading="lazy";im.alt="Helin Elveren fotoğrafı "+(i+1);im.style.cssText="width:100%;height:100%;object-fit:cover";im.onerror=function(){im.remove()};
+      b.appendChild(im);b.onclick=function(){photo(a,i)};g.appendChild(b)});box.appendChild(g);
+    box.appendChild(h("p","note","Fotoğrafa dokun, büyüt ve indir."))});
+}
+function photo(a,i){
+  var d=sheet("lb"),s=d.parentNode;d.style.cssText="background:none;max-height:none;padding:0;border-radius:0;text-align:center";
+  var im=h("img");im.src=a[i];im.alt="Helin Elveren fotoğrafı";im.style.cssText="max-width:92vw;max-height:70vh;border-radius:22px;display:block;margin:auto";d.appendChild(im);
+  var r=h("div","row");r.style.cssText="width:min(92vw,380px);margin:14px auto 0";
+  var dl=h("button","btn","⬇ İndir");dl.onclick=function(){download(a[i])};
+  var c=h("button","btn gh","Kapat");c.style.color="#fff";c.onclick=function(){s.remove()};
+  r.append(dl,c);d.appendChild(r);
+}
+function download(u){
+  var n=u.split("/").pop().split("?")[0]||"helin.jpg",P=window.Capacitor&&Capacitor.Plugins;
+  fetch(u).then(function(r){return r.blob()}).then(function(bl){
+    if(P&&P.Filesystem&&P.Share){var fr=new FileReader();fr.onload=function(){P.Filesystem.writeFile({path:n,data:fr.result.split(",")[1],directory:"CACHE"}).then(function(w){return P.Share.share({title:"Helin Elveren",files:[w.uri]})}).catch(function(){toast("Kaydedilemedi")})};fr.readAsDataURL(bl);return}
+    var o=URL.createObjectURL(bl),a=h("a");a.href=o;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(o)},3000);toast("İndirildi ✓")
+  }).catch(function(){window.open(u,"_blank")});
+}
+var GAL=["Deniz","Gün batımı","Gece mavisi","Mercan","Okyanus","Gül","Yosun","Altın saat"];
+function gallery0(v){
+  v.appendChild(h("h3",null,"Duvar kâğıtları"));v.lastChild.style.margin="8px 0 12px";
+  var g=h("div","gal");GAL.forEach(function(n,i){var b=h("button","gi",n);b.style.background=grad(i);
+    b.appendChild(h("span",null,S.fav.indexOf(i)>=0?"  ♥":""));b.style.opacity=0;b.style.animation="in .5s "+(i*60)+"ms forwards";
+    b.onclick=function(){lightbox(i)};g.appendChild(b)});v.appendChild(g);
+  v.appendChild(h("p","note","Resmî fotoğraflar, Helin’in ekibinden izin alındıktan sonra eklenir."));
+}
+function sheet(cls){var s=h("div","sheet "+(cls||""));s.onclick=function(e){if(e.target===s)s.remove()};document.body.appendChild(s);var d=h("div");s.appendChild(d);return d}
+function lightbox(i){
+  var d=sheet("lb"),s=d.parentNode;d.style.cssText="background:none;max-height:none;padding:0;border-radius:0";
+  var big=h("div","big",GAL[i]);big.style.background=grad(i);d.appendChild(big);
+  var r=h("div","row");r.style.cssText="width:min(86vw,380px);margin:14px auto 0";
+  var f=h("button","btn",S.fav.indexOf(i)>=0?"♥ Favoride":"♡ Favoriye ekle");
+  f.onclick=function(e){var k=S.fav.indexOf(i);if(k<0){S.fav.push(i);add(5);fx("💗",e.clientX,e.clientY,3);if(S.fav.length>=3)badge("fav","Koleksiyoncu")}else S.fav.splice(k,1);save();f.textContent=S.fav.indexOf(i)>=0?"♥ Favoride":"♡ Favoriye ekle"};
+  var c=h("button","btn gh","Kapat");c.style.color="#fff";c.onclick=function(){s.remove();go("gal")};r.append(f,c);d.appendChild(r);
+}
+/* Oyunlar */
+var Q=[["Helin, hangi dizide Deniz karakterini oynuyor?",["Daha 17","Çarpıntı","Aşk ve Mavi"],0],["Daha 17 hangi kanalda yayınlanıyor?",["Show TV","Kanal D","ATV"],1],["Doğum günü ne zaman?",["20 Nisan","3 Haziran","14 Şubat"],0],["Burcu nedir?",["Koç","İkizler","Boğa"],2],["Çarpıntı’daki karakteri kim?",["Sezin","Deniz","Ela"],0],["Kariyerine hangi platformda başladı?",["YouTube","TikTok","Twitch"],1],["Daha 17’deki karakterinin soyadı nedir?",["Soysal","Yılmaz","Kara"],0],["Hangi menajerlik şirketiyle çalışıyor?",["Persona Sanat","Ajans 4","Medya Star"],0]];
+var qi=0,sc=0,tab="quiz";
+function games(v){
+  var sg=h("div","seg");[["quiz","✨ Quiz"],["mem","🃏 Eşleştirme"]].forEach(function(x){var b=h("button",tab===x[0]?"on":"",x[1]);b.onclick=function(){tab=x[0];go("game")};sg.appendChild(b)});v.appendChild(sg);
+  var w=h("div","card");v.appendChild(w);tab==="quiz"?quiz(w):mem(w);
+}
+function quiz(w){
+  w.innerHTML="";
+  if(qi>=Q.length){S.best=Math.max(S.best,sc);var pts=sc*5;add(pts);w.appendChild(h("h3",null,"Sonuç: "+sc+" / "+Q.length));w.appendChild(h("p",null,sc===Q.length?"Mükemmel! Gerçek bir Helin hayranısın 🌊":sc>=6?"Harika gidiyorsun!":"Bir tur daha dene, daha iyisini yaparsın."));w.appendChild(h("p","note","En iyi skorun: "+S.best+" / "+Q.length));
+    if(sc===Q.length){badge("quiz","Quiz ustası");fx("🎉",innerWidth/2,innerHeight/2,10)}save();var b=h("button","btn","Tekrar oyna");b.style.marginTop="14px";b.onclick=function(){qi=0;sc=0;quiz(w)};w.appendChild(b);return}
+  var bar=h("div","bar");bar.appendChild(h("i"));bar.firstChild.style.width=(qi/Q.length*100)+"%";w.appendChild(bar);
+  w.appendChild(h("h3",null,Q[qi][0]));var o=h("div","opts");w.appendChild(o);
+  Q[qi][1].forEach(function(t,i){var b=h("button",null,t);b.onclick=function(){var ok=i===Q[qi][2];if(ok)sc++;[].forEach.call(o.children,function(x,j){x.disabled=true;if(j===Q[qi][2])x.classList.add("ok");else if(x===b)x.classList.add("no")});
+    var n=h("button","btn",qi===Q.length-1?"Sonucu gör":"Sonraki soru");n.onclick=function(){qi++;quiz(w)};w.appendChild(n)};o.appendChild(b)});
+}
+var E=["💗","🌊","🎬","⭐","🌸","🎧","📸","🦋"],op=[],mv=0,fd=0,lk=false;
+function mem(w){
+  w.innerHTML="";mv=0;fd=0;op=[];lk=false;w.appendChild(h("h3",null,"Eşleştirme"));var st=h("p",null,"Aynı simgeleri bul · Hamle: 0 · En iyi: "+(S.bm||"–"));w.appendChild(st);var g=h("div","grid");w.appendChild(g);
+  E.concat(E).map(function(x){return{x:x,r:Math.random()}}).sort(function(a,b){return a.r-b.r}).forEach(function(d){
+    var c=h("button","c");c.setAttribute("aria-label","Kapalı kart");c.appendChild(h("span",null,d.x));
+    c.onclick=function(){if(lk||c.classList.contains("up")||c.classList.contains("done"))return;c.classList.add("up");op.push({c:c,v:d.x});
+      if(op.length===2){mv++;var a=op[0],b=op[1];st.textContent="Aynı simgeleri bul · Hamle: "+mv+" · En iyi: "+(S.bm||"–");
+        if(a.v===b.v){a.c.className=b.c.className="c done";op=[];fd++;if(fd===8){if(!S.bm||mv<S.bm)S.bm=mv;add(Math.max(10,40-mv),"Tamamlandı");badge("hafiza","Hafıza şampiyonu");fx("🎉",innerWidth/2,innerHeight/2,10)}}
+        else{lk=true;setTimeout(function(){a.c.className=b.c.className="c";op=[];lk=false},800)}}};g.appendChild(c)});
+  var r=h("button","btn gh","Yeni oyun");r.style.marginTop="14px";r.onclick=function(){mem(w)};w.appendChild(r);
+}
+/* Duvar */
+function wall(v){
+  var f=h("div","card");f.appendChild(h("h3",null,"Hayran duvarı"));
+  var n=h("input");n.placeholder="Adın";n.maxLength=24;n.setAttribute("aria-label","Adın");
+  var m=h("textarea");m.placeholder="Helin’e bir mesaj yaz";m.rows=3;m.maxLength=200;m.setAttribute("aria-label","Mesajın");
+  var s=h("button","btn","Mesajı paylaş +5");f.append(n,m,s);f.appendChild(h("p","note","Mesajlar yalnızca bu cihazda saklanır."));v.appendChild(f);
+  var l=h("div","card");v.appendChild(l);
+  function draw(){l.innerHTML="";if(!S.wall.length){l.appendChild(h("p",null,"Henüz mesaj yok. İlk mesajı sen yaz."));return}
+    S.wall.forEach(function(x,i){var d=h("div","msg");d.appendChild(h("div","av",x.n[0].toUpperCase()));var t=h("div");t.appendChild(h("b",null,x.n));t.appendChild(h("div",null,x.m));t.appendChild(h("small",null,x.t));d.appendChild(t);l.appendChild(d)})}
+  s.onclick=function(e){var a=n.value.trim(),b=m.value.trim();if(!a||!b){toast("Adını ve mesajını yaz");return}
+    S.wall.unshift({n:a,m:b,t:new Date().toLocaleDateString("tr-TR")});S.wall=S.wall.slice(0,50);n.value=m.value="";add(5);badge("hayran","Duvar yazarı");fx("💬",e.clientX,e.clientY,3);draw()};draw();
+}
+/* Ayarlar */
+$("#set").onclick=function(){
+  var d=sheet();d.appendChild(h("h3",null,"Ayarlar"));
+  var t=h("div","seg");t.style.marginTop="14px";[["auto","Otomatik"],["light","Açık"],["dark","Koyu"]].forEach(function(x){var b=h("button",(K("th")||"auto")===x[0]?"on":"",x[1]);b.onclick=function(){K("th",x[0]);if(x[0]==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=x[0];[].forEach.call(t.children,function(c){c.classList.remove("on")});b.classList.add("on")};t.appendChild(b)});d.appendChild(t);
+  var p=h("div","card");p.appendChild(h("h3",null,"Gizlilik"));p.appendChild(h("p",null,"Uygulama hesap, konum veya kişisel veri toplamaz. Puanlar ve mesajlar yalnızca cihazında saklanır."));d.appendChild(p);
+  var a=h("div","card");a.appendChild(h("h3",null,"Hakkında"));a.appendChild(h("p",null,"Helin Elveren hayran uygulaması · Sürüm 2.0. Resmî değildir; Helin Elveren veya yönetimiyle bağlantısı yoktur."));d.appendChild(a);
+  var r=h("button","btn gh","İlerlemeyi sıfırla");r.onclick=function(){if(r.dataset.s){S={p:0,st:0,last:"",best:0,bm:0,fav:[],bg:[],wall:[],likes:0};save();toast("Sıfırlandı");d.parentNode.remove();go("home")}else{r.dataset.s=1;r.textContent="Emin misin? Tekrar dokun"}};d.appendChild(r);
+};
+/* Gezinme */
+var T=[["home","🏠","Ana",home],["news","📰","Haber",news],["gal","🖼️","Galeri",gallery],["game","🎮","Oyun",games],["wall","💬","Duvar",wall]];
+var nav=$("nav");
+T.forEach(function(t,i){var b=h("button","tab");b.setAttribute("role","tab");b.dataset.t=t[0];b.appendChild(h("span",null,t[1]));b.appendChild(document.createTextNode(t[2]));b.onclick=function(){go(t[0])};nav.appendChild(b)});
+function go(id){
+  clearInterval(timer);var i=0;T.forEach(function(t,k){if(t[0]===id)i=k});
+  nav.style.setProperty("--i",i);[].forEach.call(nav.children,function(b,k){b.setAttribute("aria-selected",k===i)});
+  main.innerHTML="";var v=h("div","view");main.appendChild(v);T[i][3](v);main.scrollTop=0;
+  try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}
+}
+addEventListener("hashchange",function(){var t=location.hash.slice(1);if(T.some(function(x){return x[0]===t}))go(t)});
+var th=K("th");if(th&&th!=="auto")document.documentElement.dataset.theme=th;
+save();var st=location.hash.slice(1);go(T.some(function(x){return x[0]===st})?st:"home");
+setTimeout(function(){$("#splash").classList.add("out")},1700);
+</script>
+</body>
+</html>
