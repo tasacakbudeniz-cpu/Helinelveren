@@ -1,0 +1,17 @@
+{
+  "name": "helin-elveren-fan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Helin Elveren hayran uygulaması (resmî değildir)",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/browser": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/filesystem": "latest",
+    "@capacitor/share": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest",
+    "@capacitor/cli": "latest"
+  }
+}
