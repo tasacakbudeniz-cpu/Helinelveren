@@ -4,39 +4,21 @@ workflows:
     instance_type: linux_x64
     max_build_duration: 30
     environment:
-      node: 20
-      java: 17
+      node: 22
+      java: 21
       android_signing:
         - helin_keystore
     scripts:
-      - name: Bağımlılıkları kur
+      - name: Bagimliliklari kur
         script: npm install
-      - name: Android projesini oluştur
+      - name: Android projesini olustur
         script: |
           npx cap add android
           npx capacitor-assets generate --android --assetPath assets
           npx cap sync android
-      - name: İmzalama ve sürüm ayarı
-        script: |
-          python3 - <<'PY'
-          import os
-          p='android/app/build.gradle'
-          s=open(p).read()
-          s=s.replace("        release {\n","        release {\n            signingConfig signingConfigs.release\n",1)
-          sc='''    signingConfigs {
-        release {
-            storeFile file(System.getenv("CM_KEYSTORE_PATH"))
-            storePassword System.getenv("CM_KEYSTORE_PASSWORD")
-            keyAlias System.getenv("CM_KEY_ALIAS")
-            keyPassword System.getenv("CM_KEY_PASSWORD")
-        }
-    }
-'''
-          s=s.replace("    buildTypes {",sc+"    buildTypes {",1)
-          s=s.replace("versionCode 1","versionCode "+os.environ.get("BUILD_NUMBER","1"),1)
-          open(p,'w').write(s)
-          PY
-      - name: AAB üret
+      - name: Imzalama ve surum ayari
+        script: python3 patch_gradle.py
+      - name: AAB uret
         script: cd android && ./gradlew bundleRelease
     artifacts:
       - android/app/build/outputs/**/*.aab
