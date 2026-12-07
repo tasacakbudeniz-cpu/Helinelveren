@@ -7,7 +7,7 @@ workflows:
       node: 22
       java: 21
       android_signing:
-        - helin_keystore
+        - tbd_keystore
     scripts:
       - name: Bagimliliklari kur
         script: npm install
